@@ -93,6 +93,3 @@ sequenceDiagram
     Note right of browser: The browser adds the note to the `note` in-memory array
     Note right of browser: The browser re-renders the page via the `redrawNotes` callback function
 ```
-
-
-
