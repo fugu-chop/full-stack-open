@@ -76,3 +76,23 @@ sequenceDiagram
 
     Note right of browser: The browser executes the `redrawNotes` callback function that renders the notes page
 ```
+
+### 0.6: New note in Single page app diagram
+
+> _Create a diagram depicting the situation where the user creates a new note using the single-page version of the app._
+
+```mermaid
+sequenceDiagram
+    participant browser
+    participant server
+
+    browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa
+    activate server
+    server-->>browser: Response with {"message":"note created"}
+    Note left of server: The server formats the note and adds it to it's array via the `window.onload` callback function
+    Note right of browser: The browser adds the note to the `note` in-memory array
+    Note right of browser: The browser re-renders the page via the `redrawNotes` callback function
+```
+
+
+
