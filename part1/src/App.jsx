@@ -10,26 +10,24 @@ function Part({part, exercise}) {
   );
 }
 
-function Content({part1, part2, part3}) {
+function Content({parts}) {
   return (
     <div>
-      <Part
-          part = {part1.name}
-          exercise = {part1.exercises}
-      />
-      <Part
-          part = {part2.name}
-          exercise = {part2.exercises}
-      />
-      <Part
-          part = {part3.name}
-          exercise = {part3.exercises}
-      />
+      {
+        parts.map((part, idx) => {
+          return <Part
+            // Required, else @react-refresh complains
+            key = {idx}
+            part = {part.name}
+            exercise = {part.exercises}
+          />
+        })
+      }
     </div>
   );
 }
 
-function Footer({parts}) {
+function Total({parts}) {
   return (
     <p>
       Number of exercises {parts.reduce((accumulator, part) => accumulator + part.exercises, 0)}
@@ -39,28 +37,28 @@ function Footer({parts}) {
 
 const App = () => {
 const course = 'Half Stack application development'
-const part1 = {
-  name: 'Fundamentals of React',
-  exercises: 10
-}
-const part2 = {
-  name: 'Using props to pass data',
-  exercises: 7
-}
-const part3 = {
-  name: 'State of a component',
-  exercises: 14
-}
+const parts = [
+  {
+    name: 'Fundamentals of React',
+    exercises: 10
+  },
+  {
+    name: 'Using props to pass data',
+    exercises: 7
+  },
+  {
+    name: 'State of a component',
+    exercises: 14
+  }
+]
 
   return (
     <div>
       <Header course={course}/>
       <Content 
-        part1 = {part1}
-        part2 = {part2}
-        part3 = {part3}
+        parts = {parts}
       />
-      <Footer parts = {[part1, part2, part3]} />
+      <Total parts = {parts} />
     </div>
   );
 }
