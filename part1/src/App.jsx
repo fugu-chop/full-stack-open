@@ -10,41 +10,47 @@ function Part({part, exercise}) {
   );
 }
 
-function Content({part1, part2, part3, exercises1, exercises2, exercises3}) {
+function Content({part1, part2, part3}) {
   return (
     <div>
       <Part
-          part = {part1}
-          exercise = {exercises1}
+          part = {part1.name}
+          exercise = {part1.exercises}
       />
       <Part
-          part = {part2}
-          exercise = {exercises2}
+          part = {part2.name}
+          exercise = {part2.exercises}
       />
       <Part
-          part = {part3}
-          exercise = {exercises3}
+          part = {part3.name}
+          exercise = {part3.exercises}
       />
     </div>
   );
 }
 
-function Footer({exercises}) {
+function Footer({parts}) {
   return (
     <p>
-      Number of exercises {exercises.reduce((accumulator, num) => accumulator + num)}
+      Number of exercises {parts.reduce((accumulator, part) => accumulator + part.exercises, 0)}
     </p>
   );
 }
 
 const App = () => {
-  const course = 'Half Stack application development'
-  const part1 = 'Fundamentals of React'
-  const exercises1 = 10
-  const part2 = 'Using props to pass data'
-  const exercises2 = 7
-  const part3 = 'State of a component'
-  const exercises3 = 14
+const course = 'Half Stack application development'
+const part1 = {
+  name: 'Fundamentals of React',
+  exercises: 10
+}
+const part2 = {
+  name: 'Using props to pass data',
+  exercises: 7
+}
+const part3 = {
+  name: 'State of a component',
+  exercises: 14
+}
 
   return (
     <div>
@@ -53,11 +59,8 @@ const App = () => {
         part1 = {part1}
         part2 = {part2}
         part3 = {part3}
-        exercise1 = {exercises1}
-        exercise2 = {exercises2}
-        exercise3 = {exercises3}
       />
-      <Footer exercises = {[exercises1, exercises2, exercises3]} />
+      <Footer parts = {[part1, part2, part3]} />
     </div>
   );
 }
