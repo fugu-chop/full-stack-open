@@ -10,6 +10,14 @@ const Statistics = ({good, neutral, bad}) => {
   const total = good + neutral + bad
   const average = (good + -1 * bad) / total
 
+  if (total === 0) {
+    return (
+      <div>
+        <p>No feedback given</p>
+      </div>
+    )
+  }
+
   return (
     <div>
       <p>good {good}</p>
