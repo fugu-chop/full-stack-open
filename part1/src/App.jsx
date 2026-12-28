@@ -1,5 +1,21 @@
 import { useState } from 'react'
 
+const indexOfMax = (arr) => {
+    if (arr.length === 0) {
+        return -1;
+    }
+
+    let maxIndex = 0;
+
+    for (let i = 1; i < arr.length; i++) {
+        if (arr[i] > arr[maxIndex]) {
+            maxIndex = i;
+        }
+    }
+
+    return maxIndex;
+}
+
 const App = () => {
   const anecdotes = [
     'If it hurts, do it more often.',
@@ -15,24 +31,29 @@ const App = () => {
   const [selected, setSelected] = useState(0)
   const [votes, setVotes] = useState(Array(anecdotes.length).fill(0))
 
-  const next = (arr) => {
-    const max = arr.length - 1
-    return Math.floor(Math.random() * max);
+  const randomise = (arr) => {
+    return Math.floor(Math.random() * arr.length);
   }
 
   const handleVotes = () => {
-    const dupe = {...votes}
+    const dupe = [...votes]
     dupe[selected] += 1
     setVotes(dupe)
   }
 
+  const topIndex = indexOfMax(votes)
+
   return (
     <div>
+      <h2>Anecdote of the day</h2>
       <p>{anecdotes[selected]}</p>
       <p>has {votes[selected]} votes</p>
-      <br/>
       <button onClick={() => handleVotes()}>vote</button>
-      <button onClick={() => setSelected(next(anecdotes))}>get anecdote</button>
+      <button onClick={() => setSelected(randomise(anecdotes))}>get anecdote</button>
+
+      <h2>Anecdote with the most votes</h2>
+      <p>{anecdotes[topIndex]}</p>
+      <p>has {votes[topIndex]} votes</p>
     </div>
   )
 }
