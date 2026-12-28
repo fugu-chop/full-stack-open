@@ -13,17 +13,26 @@ const App = () => {
   ]
    
   const [selected, setSelected] = useState(0)
+  const [votes, setVotes] = useState(Array(anecdotes.length).fill(0))
 
-  const randomiser = (arr) => {
+  const next = (arr) => {
     const max = arr.length - 1
-    return Math.floor(Math.random() * (max - 1));
+    return Math.floor(Math.random() * max);
+  }
+
+  const handleVotes = () => {
+    const dupe = {...votes}
+    dupe[selected] += 1
+    setVotes(dupe)
   }
 
   return (
     <div>
       <p>{anecdotes[selected]}</p>
+      <p>has {votes[selected]} votes</p>
       <br/>
-      <button onClick={() => { setSelected(randomiser(anecdotes)) }}>get anecdote</button>
+      <button onClick={() => handleVotes()}>vote</button>
+      <button onClick={() => setSelected(next(anecdotes))}>get anecdote</button>
     </div>
   )
 }
