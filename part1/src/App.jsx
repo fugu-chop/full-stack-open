@@ -1,68 +1,46 @@
-function Header({course}) {
-  return <h1>{course}</h1>
+import { useState } from 'react'
+
+const Button = ({text, onClick}) => {
+  return <button onClick={onClick}>
+    {text}
+  </button>
 }
 
-function Part({part, exercise}) {
-  return (
-    <p>
-      {part} {exercise}
-    </p>
-  );
-}
-
-function Content({parts}) {
+const Statistics = ({good, neutral, bad}) => {
   return (
     <div>
-      {
-        parts.map((part, idx) => {
-          return <Part
-            // Required, else @react-refresh complains
-            key = {idx}
-            part = {part.name}
-            exercise = {part.exercises}
-          />
-        })
-      }
+      <p>good {good}</p>
+      <p>neutral {neutral}</p>
+      <p>bad {bad}</p>
     </div>
-  );
-}
-
-function Total({parts}) {
-  return (
-    <p>
-      Number of exercises {parts.reduce((accumulator, part) => accumulator + part.exercises, 0)}
-    </p>
-  );
+  )
 }
 
 const App = () => {
-const course = {
-  name: 'Half Stack application development',
-  parts: [
-    {
-      name: 'Fundamentals of React',
-      exercises: 10
-    },
-    {
-      name: 'Using props to pass data',
-      exercises: 7
-    },
-    {
-      name: 'State of a component',
-      exercises: 14
-    }
-  ]
-}
+  // save clicks of each button to its own state
+  const [good, setGood] = useState(0)
+  const [neutral, setNeutral] = useState(0)
+  const [bad, setBad] = useState(0)
 
   return (
     <div>
-      <Header course={course.name}/>
-      <Content 
-        parts = {course.parts}
+      <h1>Exercises 1.6-1.14</h1>
+      
+      <h2>Give Feedback</h2>
+      <div>
+        <Button text='good' onClick={() => setGood(good+1)} />
+        <Button text='neutral' onClick={() => setNeutral(neutral+1)} />
+        <Button text='bad' onClick={() => setBad(bad+1)} />
+      </div>
+
+      <h2>Statistics</h2>
+      <Statistics 
+        good={good}
+        neutral={neutral} 
+        bad = {bad}
       />
-      <Total parts = {course.parts} />
     </div>
-  );
+  )
 }
 
 export default App
