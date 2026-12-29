@@ -1,5 +1,5 @@
-const Part = ({id, name, exercises}) => {
-    return <p key={id}>{name} {exercises}</p>
+const Part = ({name, exercises}) => {
+    return <p>{name} {exercises}</p>
 }
 
 export default Part
