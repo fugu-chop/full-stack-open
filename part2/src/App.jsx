@@ -27,10 +27,6 @@ const App = () => {
   const [searchTerm, setSearchTerm] = useState('')
   const [lastID, setLastID] = useState(persons.length)
 
-  const handleNameChange = (event) => {
-    setNewName(event.target.value)
-  }
-
   const clearScreen = () => {
     setNewName('')
     setNewNumber('')
@@ -54,26 +50,18 @@ const App = () => {
     clearScreen()
   }
 
-  const handleNumberChange = (event) => {
-    setNewNumber(event.target.value)
-  }
-
-  const handleSearchChange = (event) => {
-    setSearchTerm(event.target.value)
-  }
-
   return (
     <div>
       <h2>Phonebook</h2>
       <SearchFilter 
         searchTerm={searchTerm}
-        handleSearchChange={handleSearchChange}
+        handleSearchChange={event => setSearchTerm(event.target.value)}
       />
       <AddContact
         newName={newName}
-        handleNameChange={handleNameChange}
+        handleNameChange={event => setNewName(event.target.value)}
         newNumber={newNumber}
-        handleNumberChange={handleNumberChange}
+        handleNumberChange={event => setNewNumber(event.target.value)}
         handleAdd={handleAdd}
       />
       <Persons
