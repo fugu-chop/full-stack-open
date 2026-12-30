@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import SearchFilter from './components/SearchFilter'
+import AddContact from './components/AddContact'
+import Persons from './components/Persons'
 
 const UNIQUE_FIELDS = ['name', 'number']
 
@@ -9,10 +12,6 @@ const findDuplicateField = (persons, candidate) => {
 }
 
 const filterByName = (persons, name) => {
-  if (name.length === 0) {
-    return persons
-  }
-
   return persons.filter(person => person.name.toLowerCase().includes(name.toLowerCase()))
 }
 
@@ -26,6 +25,7 @@ const App = () => {
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
   const [searchTerm, setSearchTerm] = useState('')
+  const [lastID, setLastID] = useState(persons.length)
 
   const handleNameChange = (event) => {
     setNewName(event.target.value)
@@ -39,7 +39,8 @@ const App = () => {
   const handleAdd = (event) => {
     event.preventDefault()
 
-    const newPerson = {name: newName, number: newNumber}
+    const newID = lastID + 1
+    const newPerson = {name: newName, number: newNumber, id: newID}
     const duplicateField = findDuplicateField(persons, newPerson)
 
     if (duplicateField) {
@@ -48,7 +49,8 @@ const App = () => {
       return
     }
 
-    setPersons(persons.concat({name: newName, number: newNumber}))
+    setPersons(persons.concat({name: newName, number: newNumber, id: newID}))
+    setLastID(newID)
     clearScreen()
   }
 
@@ -60,53 +62,23 @@ const App = () => {
     setSearchTerm(event.target.value)
   }
 
-  const usersToShow = (searchTerm) => {
-    const users = filterByName(persons, searchTerm)
-    return users.map(user => <p key={user.id}>{user.name} {user.number}</p>)
-  }
-
   return (
     <div>
       <h2>Phonebook</h2>
-      <div>
-        <h3>filter shown with</h3>
-        <form>
-          <input
-            value={searchTerm}
-            onChange={handleSearchChange}
-          />
-        </form>
-        
-      </div>
-      <div>
-        <h3>Add a new contact</h3>
-        <form>
-          <div>
-            name: 
-            <input 
-              value={newName}
-              onChange={handleNameChange}
-            />
-          </div>
-          <div>
-            number:
-            <input 
-              value={newNumber}
-              onChange={handleNumberChange}
-            />
-          </div>
-          <div>
-            <button 
-              type="submit"
-              onClick={handleAdd}
-            >add</button>
-          </div>
-        </form>
-      </div>
-      <h2>Numbers</h2>
-      <div>
-        {usersToShow(searchTerm)}
-      </div>
+      <SearchFilter 
+        searchTerm={searchTerm}
+        handleSearchChange={handleSearchChange}
+      />
+      <AddContact
+        newName={newName}
+        handleNameChange={handleNameChange}
+        newNumber={newNumber}
+        handleNumberChange={handleNumberChange}
+        handleAdd={handleAdd}
+      />
+      <Persons
+        persons={filterByName(persons, searchTerm)}
+      />
     </div>
   )
 }
