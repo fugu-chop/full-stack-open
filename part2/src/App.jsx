@@ -22,44 +22,20 @@ const App = () => {
     { name: 'Dan Abramov', number: '12-43-234345', id: 3 },
     { name: 'Mary Poppendieck', number: '39-23-6423122', id: 4 }
   ])
-  const [newName, setNewName] = useState('')
-  const [newNumber, setNewNumber] = useState('')
   const [searchTerm, setSearchTerm] = useState('')
   const [lastID, setLastID] = useState(persons.length)
 
-  const handleNameChange = (event) => {
-    setNewName(event.target.value)
-  }
-
-  const clearScreen = () => {
-    setNewName('')
-    setNewNumber('')
-  }
-
-  const handleAdd = (event) => {
-    event.preventDefault()
-
-    const newID = lastID + 1
-    const newPerson = {name: newName, number: newNumber, id: newID}
-    const duplicateField = findDuplicateField(persons, newPerson)
+  const addPerson = (contact) => {
+    const duplicateField = findDuplicateField(persons, contact)
 
     if (duplicateField) {
-      alert(`${duplicateField} '${newPerson[duplicateField]}' is already added to phonebook`)
-      clearScreen()
+      alert(`${duplicateField} '${contact[duplicateField]}' is already added to phonebook`)
       return
     }
 
-    setPersons(persons.concat({name: newName, number: newNumber, id: newID}))
-    setLastID(newID)
-    clearScreen()
-  }
-
-  const handleNumberChange = (event) => {
-    setNewNumber(event.target.value)
-  }
-
-  const handleSearchChange = (event) => {
-    setSearchTerm(event.target.value)
+    const id = lastID + 1
+    setPersons(persons.concat({ ...contact, id }))
+    setLastID(id)
   }
 
   return (
@@ -67,14 +43,10 @@ const App = () => {
       <h2>Phonebook</h2>
       <SearchFilter 
         searchTerm={searchTerm}
-        handleSearchChange={handleSearchChange}
+        handleSearchChange={event => setSearchTerm(event.target.value)}
       />
       <AddContact
-        newName={newName}
-        handleNameChange={handleNameChange}
-        newNumber={newNumber}
-        handleNumberChange={handleNumberChange}
-        handleAdd={handleAdd}
+        onAdd={addPerson}
       />
       <Persons
         persons={filterByName(persons, searchTerm)}

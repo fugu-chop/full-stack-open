@@ -1,29 +1,38 @@
-const AddContact = ({newName, handleNameChange, newNumber, handleNumberChange, handleAdd}) => {
+import { useState } from 'react'
+
+const AddContact = ({onAdd}) => {
+    const [name, setName] = useState('')
+    const [number, setNumber] = useState('')
+
+    const handleSubmit = (event) => {
+        event.preventDefault()
+        onAdd({ name, number })
+        setName('')
+        setNumber('')
+    }
+
     return (
         <div>
-        <h3>Add a new contact</h3>
-        <form>
-          <div>
-            name: 
-            <input 
-              value={newName}
-              onChange={handleNameChange}
-            />
-          </div>
-          <div>
-            number:
-            <input 
-              value={newNumber}
-              onChange={handleNumberChange}
-            />
-          </div>
-          <div>
-            <button 
-              type="submit"
-              onClick={handleAdd}
-            >add</button>
-          </div>
-        </form>
+            <h3>Add a new contact</h3>
+            <form onSubmit={handleSubmit}>
+                <div>
+                    name: 
+                    <input 
+                    value={name}
+                    onChange={event => setName(event.target.value)}
+                    />
+                </div>
+                <div>
+                    number:
+                    <input 
+                    value={number}
+                    onChange={event => setNumber(event.target.value)}
+                    />
+                </div>
+                <div>
+                    <button type="submit">add</button>
+                </div>
+            </form>
       </div>
     )
 }
