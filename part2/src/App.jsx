@@ -1,27 +1,47 @@
 import { useState } from 'react'
 
+const UNIQUE_FIELDS = ['name', 'number']
+
+const findDuplicateField = (persons, candidate) => {
+  return UNIQUE_FIELDS.find(field => {
+    return persons.some(person => person[field] === candidate[field])
+  })
+}
+
 const App = () => {
   const [persons, setPersons] = useState([
-    { name: 'Arto Hellas' }
+    { name: 'Arto Hellas', number: '0411111111' }
   ]) 
   const [newName, setNewName] = useState('')
+  const [newNumber, setNewNumber] = useState('')
 
   const handleNameChange = (event) => {
     setNewName(event.target.value)
   }
 
-  const handleAddPersons = (event) => {
+  const clearScreen = () => {
+    setNewName('')
+    setNewNumber('')
+  }
+
+  const handleAdd = (event) => {
     event.preventDefault()
 
-    // Check if newName already exists
-    if (persons.filter(person => person.name === newName).length != 0) {
-      alert(`${newName} is already added to phonebook`)
-      setNewName('')
+    const newPerson = {name: newName, number: newNumber}
+    const duplicateField = findDuplicateField(persons, newPerson)
+
+    if (duplicateField) {
+      alert(`${duplicateField} '${newPerson[duplicateField]}' is already added to phonebook`)
+      clearScreen()
       return
     }
 
-    setPersons(persons.concat({name: newName}))
-    setNewName('')
+    setPersons(persons.concat({name: newName, number: newNumber}))
+    clearScreen()
+  }
+
+  const handleNumberChange = (event) => {
+    setNewNumber(event.target.value)
   }
 
   return (
@@ -36,15 +56,22 @@ const App = () => {
           />
         </div>
         <div>
+          number:
+          <input 
+            value={newNumber}
+            onChange={handleNumberChange}
+          />
+        </div>
+        <div>
           <button 
             type="submit"
-            onClick={handleAddPersons}
+            onClick={handleAdd}
           >add</button>
         </div>
       </form>
       <h2>Numbers</h2>
       <div>
-        {persons.map(person => <p key={person.name}>{person.name}</p>)}
+        {persons.map(person => <p key={person.name}>{person.name} {person.number}</p>)}
       </div>
     </div>
   )
