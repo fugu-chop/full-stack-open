@@ -9,15 +9,15 @@ const App = () => {
 
   // async, executes after function registration
   useEffect(() => {
-    console.log('effect')
     axios
       .get('http://localhost:3001/notes')
+      // axios automatically parses the response as a JSON
+      // fetch would require us to return response.json() and 
+      // chain another `.then` for `setNotes`.
       .then(response => {
-        console.log('promise fulfilled')
         setNotes(response.data)
       })
   }, [])
-  console.log('render', notes.length, 'notes')
 
   const addNote = (event) => {
     event.preventDefault()
